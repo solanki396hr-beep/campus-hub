@@ -1,0 +1,144 @@
+.campuses-section {
+  padding: 6rem 0;
+}
+
+.campuses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.campus-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.campus-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.campus-card-image {
+  height: 200px;
+  overflow: hidden;
+}
+
+.campus-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.campus-card:hover .campus-card-image img {
+  transform: scale(1.05);
+}
+
+.campus-card-content {
+  padding: 1.25rem;
+}
+
+.campus-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gray-900, #111827);
+  margin-bottom: 0.25rem;
+}
+
+.campus-location {
+  font-size: 0.85rem;
+  color: var(--gray-500, #6b7280);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.campus-location svg {
+  color: var(--primary-500, #a855f7);
+  flex-shrink: 0;
+}
+
+.campus-stats {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.campus-stat {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+}
+
+.campus-stat-value {
+  font-weight: 700;
+  color: var(--gray-900, #111827);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.campus-stat-value svg {
+  color: var(--primary-500, #a855f7);
+}
+
+.campus-stat-label {
+  color: var(--gray-400, #9ca3af);
+  font-size: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+.campus-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #f59e0b;
+  margin-bottom: 1rem;
+}
+
+.campus-rating-value {
+  margin-left: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray-700, #374151);
+}
+
+.explore-link {
+  color: var(--primary-600, #7c3aed);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: gap 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+}
+
+.explore-link:hover {
+  gap: 0.5rem;
+  color: var(--primary-700, #6d28d9);
+}
+
+@media (max-width: 1024px) {
+  .campuses-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .campuses-section {
+    padding: 4rem 0;
+  }
+
+  .campuses-grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+}

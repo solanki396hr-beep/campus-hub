@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, feature/**]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: "--max_old_space_size=4096"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: |
+          npm ci
+
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Install backend dependencies
+        working-directory: ./backend
+        run: npm ci
+
+      - name: Set up Prisma
+        working-directory: ./backend
+        run: |
+          npx prisma generate
+          # If migrations are present, run them (commented out for now)
+          # npx prisma migrate deploy
+
+      - name: Lint backend
+        working-directory: ./backend
+        run: npm run lint || echo "No lint script defined"
+
+      # Add test steps when test scripts are added
+      # - name: Test frontend
+      #   run: npm test
+      # - name: Test backend
+      #   working-directory: ./backend
+      #   run: npm test
